@@ -1,0 +1,162 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "reactflow/dist/style.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-node-input: var(--node-input);
+  --color-node-action: var(--node-action);
+  --color-node-output: var(--node-output);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Slate background */
+  --background: oklch(0.985 0.005 250);
+  --foreground: oklch(0.21 0.04 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.04 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.04 260);
+  /* Indigo primary */
+  --primary: oklch(0.51 0.21 277);
+  --primary-foreground: oklch(0.99 0.005 250);
+  --secondary: oklch(0.96 0.01 250);
+  --secondary-foreground: oklch(0.27 0.04 260);
+  --muted: oklch(0.96 0.01 250);
+  --muted-foreground: oklch(0.5 0.03 257);
+  --accent: oklch(0.95 0.03 277);
+  --accent-foreground: oklch(0.35 0.15 277);
+  --destructive: oklch(0.58 0.24 27);
+  --destructive-foreground: oklch(0.99 0.005 250);
+  --success: oklch(0.65 0.17 152);
+  --success-foreground: oklch(0.99 0.005 250);
+  --border: oklch(0.92 0.012 256);
+  --input: oklch(0.92 0.012 256);
+  --ring: oklch(0.51 0.21 277);
+
+  --node-input: oklch(0.62 0.16 220);
+  --node-action: oklch(0.55 0.2 290);
+  --node-output: oklch(0.62 0.17 155);
+
+  --sidebar: oklch(0.99 0.003 250);
+  --sidebar-foreground: oklch(0.21 0.04 260);
+  --sidebar-primary: oklch(0.51 0.21 277);
+  --sidebar-primary-foreground: oklch(0.99 0.005 250);
+  --sidebar-accent: oklch(0.96 0.01 250);
+  --sidebar-accent-foreground: oklch(0.27 0.04 260);
+  --sidebar-border: oklch(0.92 0.012 256);
+  --sidebar-ring: oklch(0.51 0.21 277);
+  --chart-1: oklch(0.51 0.21 277);
+  --chart-2: oklch(0.62 0.16 220);
+  --chart-3: oklch(0.62 0.17 155);
+  --chart-4: oklch(0.7 0.17 60);
+  --chart-5: oklch(0.6 0.2 15);
+}
+
+.dark {
+  --background: oklch(0.18 0.03 260);
+  --foreground: oklch(0.98 0.005 250);
+  --card: oklch(0.23 0.035 260);
+  --card-foreground: oklch(0.98 0.005 250);
+  --popover: oklch(0.23 0.035 260);
+  --popover-foreground: oklch(0.98 0.005 250);
+  --primary: oklch(0.7 0.18 277);
+  --primary-foreground: oklch(0.18 0.03 260);
+  --secondary: oklch(0.28 0.04 260);
+  --secondary-foreground: oklch(0.98 0.005 250);
+  --muted: oklch(0.28 0.04 260);
+  --muted-foreground: oklch(0.7 0.03 257);
+  --accent: oklch(0.32 0.07 277);
+  --accent-foreground: oklch(0.98 0.005 250);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.98 0.005 250);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.18 277);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body { background-color: var(--color-background); color: var(--color-foreground); }
+}
+
+/* React Flow tweaks */
+.react-flow__attribution { display: none !important; }
+.react-flow {
+  background-color: var(--color-background);
+  transition: background-color 400ms ease;
+}
+.react-flow__renderer { transition: filter 300ms ease; }
+.react-flow__node {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.react-flow__node.selected > div {
+  box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--color-primary) 45%, transparent),
+              0 0 0 2px color-mix(in oklab, var(--color-primary) 65%, transparent);
+}
+.react-flow__edge-path {
+  stroke: var(--color-primary);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 0 color-mix(in oklab, var(--color-primary) 30%, transparent));
+}
+.react-flow__edge.selected .react-flow__edge-path { stroke-width: 2.5; }
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 6 4;
+  animation: dashdraw 0.6s linear infinite;
+}
+.react-flow__arrowhead { fill: var(--color-primary); }
+@keyframes dashdraw { to { stroke-dashoffset: -10; } }
+.react-flow__handle {
+  width: 11px; height: 11px;
+  background: var(--color-primary);
+  border: 2px solid var(--color-card);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  transition: transform 120ms ease, background 120ms ease;
+}
+.react-flow__handle:hover { transform: scale(1.25); background: color-mix(in oklab, var(--color-primary) 80%, white); }
+.react-flow__controls,
+.react-flow__minimap {
+  background: color-mix(in oklab, var(--color-card) 92%, transparent) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 24px -10px rgba(15, 23, 42, 0.25) !important;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  color: var(--color-foreground) !important;
+}
+.react-flow__controls-button:hover { background: var(--color-accent) !important; }
+.react-flow__background { color: oklch(0.85 0.01 250); }
+.dark .react-flow__background { color: oklch(0.35 0.02 260); }
+
